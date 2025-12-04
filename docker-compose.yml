@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: academic_db
+    environment:
+      POSTGRES_DB: academics
+      POSTGRES_USER: academic
+      POSTGRES_PASSWORD: academicpass
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: academic_app
+    depends_on:
+      - db
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/academics
+      SPRING_DATASOURCE_USERNAME: academic
+      SPRING_DATASOURCE_PASSWORD: academicpass
+      APP_SEED_ADMIN_USERNAME: admin
+      APP_SEED_ADMIN_PASSWORD: admin123
+      APP_SEED_SECRETARIA_USERNAME: secretaria
+      APP_SEED_SECRETARIA_PASSWORD: secret123
+    command: sh -c "java -jar app.jar"
+volumes:
+  db_data:

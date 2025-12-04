@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:replace="~{layout :: layout(~{::section})}">
+    <section>
+        <div class="alert alert-danger">
+            <h4 class="alert-heading">Ocorreu um problema</h4>
+            <p th:text="${errorMessage}">Um erro inesperado aconteceu.</p>
+            <a class="btn btn-secondary" th:href="@{/}">Voltar para a home</a>
+        </div>
+    </section>
+</div>
+</body>
+</html>

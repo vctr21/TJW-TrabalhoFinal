@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:replace="~{layout :: layout(~{::section})}">
+    <section>
+        <h2 th:text="${student.id} != null ? 'Editar Aluno' : 'Novo Aluno'"></h2>
+        <form th:action="${student.id} != null ? @{/students/{id}(id=${student.id})} : @{/students}" th:object="${student}" method="post">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="name">Nome</label>
+                    <input class="form-control" id="name" type="text" th:field="*{name}" required>
+                    <div class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="registration">Matrícula</label>
+                    <input class="form-control" id="registration" type="text" th:field="*{registration}" required>
+                    <div class="text-danger" th:if="${#fields.hasErrors('registration')}" th:errors="*{registration}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="email">Email</label>
+                    <input class="form-control" id="email" type="email" th:field="*{email}" required>
+                    <div class="text-danger" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="birthDate">Data de Nascimento</label>
+                    <input class="form-control" id="birthDate" type="date" th:field="*{birthDate}" required>
+                    <div class="text-danger" th:if="${#fields.hasErrors('birthDate')}" th:errors="*{birthDate}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="status">Status</label>
+                    <select class="form-select" id="status" th:field="*{status}">
+                        <option th:each="status : ${statuses}" th:value="${status}" th:text="${status}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button class="btn btn-primary" type="submit">Salvar</button>
+                <a class="btn btn-secondary" th:href="@{/students}">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</div>
+</body>
+</html>

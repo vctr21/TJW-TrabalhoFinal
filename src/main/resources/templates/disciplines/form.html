@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:replace="~{layout :: layout(~{::section})}">
+    <section>
+        <h2 th:text="${discipline.id} != null ? 'Editar Disciplina' : 'Nova Disciplina'"></h2>
+        <form th:action="${discipline.id} != null ? @{/disciplines/{id}(id=${discipline.id})} : @{/disciplines}" th:object="${discipline}" method="post">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="code">Código</label>
+                    <input class="form-control" id="code" type="text" th:field="*{code}" required>
+                    <div class="text-danger" th:if="${#fields.hasErrors('code')}" th:errors="*{code}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="name">Nome</label>
+                    <input class="form-control" id="name" type="text" th:field="*{name}" required>
+                    <div class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="workload">Carga horária (horas)</label>
+                    <input class="form-control" id="workload" type="number" min="1" th:field="*{workload}" required>
+                    <div class="text-danger" th:if="${#fields.hasErrors('workload')}" th:errors="*{workload}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="semester">Semestre</label>
+                    <input class="form-control" id="semester" type="text" th:field="*{semester}" placeholder="2023.2" required>
+                    <div class="text-danger" th:if="${#fields.hasErrors('semester')}" th:errors="*{semester}"></div>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button class="btn btn-primary" type="submit">Salvar</button>
+                <a class="btn btn-secondary" th:href="@{/disciplines}">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</div>
+</body>
+</html>
